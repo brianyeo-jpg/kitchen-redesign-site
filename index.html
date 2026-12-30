@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kitchen plan</title>
+<meta name="claude:search" content="A kitchen organizing plan with a drawing of the room before and after. Tap a cabinet, drawer or counter to open it and see what is in it now and what would go there. Includes an item finder, a tickable order for the moves, safety notes, and spots to measure. White cabinets, gray walls, orange accent. Also: kitchen layout, pantry map, cabinet organizer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d1b1a);--ink:light-dark(#211e1c,#f1ede9);--mute:light-dark(#66605b,#b3aca5);--rule:light-dark(#ddd8d3,#3f3b38);--pick:light-dark(#fff1e8,#3a2619);--acc:light-dark(#c4480a,#ff9a5c);--on:light-dark(#fff,#1d1b1a);--btn:light-dark(#f2efec,#2e2b29);
+--wall:light-dark(#c9c6c3,#46423f);--wall2:light-dark(#b3afad,#393634);--floor:light-dark(#d8d2ca,#5a534c);--tile:light-dark(#a7a2a1,#4f4b4a);--grout:light-dark(#bcb8b6,#605c5a);--cab:light-dark(#fbfaf8,#d3d0cb);--cabin:light-dark(#f3f1ee,#c8c5c0);--cabs:light-dark(#e9e6e2,#aeaaa5);--cabt:light-dark(#ffffff,#e0ddd9);--cabb:light-dark(#f3f1ed,#c5c1bc);--cabln:light-dark(#bab5af,#8d8882);--wood:light-dark(#e3c69c,#b8976a);--woodk:light-dark(#c9a26d,#8f6e44);--slab:light-dark(#efedea,#cfccc8);--slabs:light-dark(#dcd9d5,#aeaaa6);--slabt:light-dark(#fdfcfb,#dedbd7);--steel:light-dark(#b4b8ba,#8d9295);--steels:light-dark(#9a9fa2,#6f7477);--steelt:light-dark(#cdd0d2,#a5a9ac);--steelk:light-dark(#7d8387,#565b5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+h1{font-size:clamp(20px,3.4vw,28px);line-height:1.1;margin:0;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 16px;font-weight:700}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--btn);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;background:var(--btn);border-radius:12px;padding:3px}.seg button{min-height:44px;min-width:84px;background:none}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+#hero{background:var(--wall2)}#hero .in{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:center}
+#hero svg{display:block;width:100%;height:auto;max-height:760px}
+#hero dl{margin:0;color:light-dark(#1b1816,#f4f0ec)}#hero dt{font-weight:700;font-size:19px;margin-top:18px}#hero dt:first-child{margin-top:0}#hero dd{margin:2px 0 0}
+section{padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--rule)}#hero,#cabs{border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.strip{overflow-x:auto;background:var(--wall2);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strip svg{display:block;width:max(100%,1180px);max-width:1700px;margin:auto;height:auto}
+.cab{cursor:pointer}.cab:focus{outline:none}.hit{stroke:transparent;stroke-width:.7}
+.strip .cab:hover .hit,.strip .cab:focus-visible .hit{stroke:var(--acc)}.strip .sel .hit{stroke:var(--acc);stroke-width:1}
+#info{margin-top:22px}#info .hd{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}#info .hd h3{font-size:24px;margin:0}#info .hd b{color:var(--acc);font-size:18px}
+#info p{margin:6px 0 18px;max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,4vw,56px)}
+.col{padding:14px 16px;border-radius:14px;background:var(--btn)}.col.cur{background:var(--pick)}
+.col h4{margin:0 0 4px;font-size:18px}.col h5{margin:14px 0 2px;font-size:15px;font-weight:700}
+ul,ol{margin:0;padding:0;list-style:none}
+.its li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}.its li:last-child{border:0}
+.its span{color:var(--mute);font-size:14.5px}.its .mv{color:var(--acc);font-weight:600}
+input[type=search]{width:100%;max-width:520px;min-height:48px;font-size:16px;padding:0 16px;border-radius:12px;border:1.5px solid var(--mute);background:var(--bg)}
+#hits li{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--rule)}#hits small,.its small{display:block;font-size:13px;color:var(--mute)}
+#hits b{font-weight:600}
+#steps li{border-bottom:1px solid var(--rule)}#steps label{display:grid;grid-template-columns:28px 30px minmax(0,1fr);gap:8px;padding:14px 0;cursor:pointer;align-items:start}
+#steps input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--acc)}#steps i{font-style:normal;font-weight:700;color:var(--acc);font-size:18px;line-height:1.4}
+#steps b{display:block;font-size:18px}#steps .dn b{text-decoration:line-through}#steps .dn span{color:var(--mute)}
+.note{color:var(--mute);font-size:14.5px;margin:12px 0 0}
+.pl li{padding:10px 0;border-bottom:1px solid var(--rule)}.pl b{display:block}.pl a,.src a{color:inherit;text-underline-offset:3px}
+.pl li>a{font-size:14.5px;color:var(--mute)}
+.src{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){#hero .in{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:26px}#hero svg{margin-inline:-10px;width:calc(100% + 20px)}.two{grid-template-columns:minmax(0,1fr)}#hits li{grid-template-columns:1fr 1fr}#hits li b{grid-column:1/-1}.seg button{min-width:70px}.after .two .col:last-child{order:-1}}
+</style></head>
+<body class="after">
+<header><div class="in"><h1>Kitchen Plan</h1><div class="seg" role="group" aria-label="View"><button id="bNow" aria-pressed="false">Now</button><button id="bAfter" aria-pressed="true">After</button></div></div></header>
+<div id="hero"><div class="in">
+<svg id="iso" viewBox="-91 -77 150 159" role="img" aria-label="Kitchen seen from above the peninsula"></svg>
+<dl><dt>One Pantry</dt><dd>Food is in ten cabinets now. Most of it goes in the tall cabinet beside the fridge.</dd>
+<dt>Clear Peninsula</dt><dd>It becomes the main prep space, next to the sink and cutlery.</dd>
+<dt>Pots, Dishes And Prep, Grouped</dt><dd>Everyday pots right of the stove, plates and bowls above the dish rack, prep bowls, blender and the two biggest pots left of the stove.</dd>
+<dt>Empty Oven</dt><dd>Three pots, two pans and spare lids are stored in it now. They move to the two turntables, and so does the skillet in the warming drawer.</dd>
+<dt>Over The Fridge</dt><dd>Nearly empty now. Takes the baking sheet, spare boards, boxed glasses and holiday plates.</dd></dl>
+</div></div>
+<section id="cabs"><div class="in"><h2>Cabinets And Counters</h2>
+<div class="row"><button data-go="0">Fridge Side</button><button data-go=".42">Stove</button><button data-go="1">Sink And Peninsula</button><button id="all">Close All Doors</button></div></div>
+<div class="strip" id="strip" tabindex="0" aria-label="Kitchen walls, side by side"><svg id="flat" viewBox="0 0 260 97"></svg></div>
+<div class="in"><div id="info" aria-live="polite"></div><p class="note">Walls are laid flat, left to right. Drawn from your video and photos, so sizes are approximate and things at the back of a shelf may be missing.</p></div></section>
+<section><div class="in"><h2>Find An Item</h2><input type="search" id="q" placeholder="Olive oil, foil, mugs" aria-label="Find an item" autocomplete="off"><ul id="hits"></ul></div></section>
+<section><div class="in"><h2>Order To Move Things</h2><ol id="steps"></ol><p class="note" id="save"></p></div></section>
+<section><div class="in two"><div><h2>Safety</h2><ul class="pl" id="safe"></ul></div><div><h2>You Decide</h2><p class="note" style="margin:0 0 6px">Could not be identified in the video or photos.</p><ul class="its" id="ask"></ul></div></div></section>
+<section><div class="in two"><div><h2>Out Of The Kitchen</h2><ul class="its" id="out"></ul></div><div><h2>Measure First</h2><ul class="pl" id="meas"></ul></div></div></section>
+<section><div class="in two"><div><h2>Optional Organizers</h2><ul class="pl" id="buy"></ul></div><div><h2>Already Own</h2><ul class="pl" id="own"></ul></div></div></section>
+<section><div class="in"><h2>Sources</h2><div class="src" id="src"></div></div></section>
+<script src="data.js"></script><script src="draw.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const where=S=>{const o={};for(const p in S)S[p].forEach((sh,k)=>sh.forEach(i=>o[i]=p));return o};
+const wn=where(NOW),wa=where(AFTER),nm=p=>PLACES[p].n;
+let st='after',open=new Set(Object.keys(BOX)),sel='TL';
+const S=()=>st==='now'?NOW:AFTER;
+function info(){const p=PLACES[sel],n=NOW[sel],a=AFTER[sel];
+  const list=(sh,after)=>sh.map((ids,k)=>{const lab=after?p.s[k]:sh.length>1?'Shelf '+(k+1):'';
+    return (lab?`<h5>${esc(lab)}</h5>`:'')+(ids.length?'<ul class="its">'+ids.map(i=>{const o=after?wn[i]:wa[i],same=o===sel,at=x=>x[sel].findIndex(q=>q.includes(i)),d=same?at(AFTER)-at(NOW):0,n=Math.abs(d);return `<li>${esc(ITEMS[i][0])}<span class="${same&&!d?'':'mv'}">${same?(d?(d<0?'Up ':'Down ')+(n>1?n+' Shelves':'One Shelf'):'Stays'):(after?'From ':'To ')+esc(nm(o))}</span></li>`}).join('')+'</ul>':`<p style="margin:2px 0">Empty</p>`)}).join('');
+  $('info').innerHTML=`<div class="hd"><h3>${esc(p.n)}</h3><b>${esc(p.a)}</b></div><p>${esc(p.w)}</p>`+(n?`<div class="two"><div class="col${st==='now'?' cur':''}"><h4>Now</h4>${list(n,0)}</div><div class="col${st==='after'?' cur':''}"><h4>After</h4>${list(a,1)}</div></div>`:'')}
+function draw(){$('iso').innerHTML=iso(S(),sel);$('flat').innerHTML=strip(S(),open,sel);
+  $('bNow').setAttribute('aria-pressed',st==='now');$('bAfter').setAttribute('aria-pressed',st==='after');document.body.className=st;
+  $('all').textContent=open.size?'Close All Doors':'Open All Doors';info()}
+$('bNow').onclick=()=>{st='now';draw()};$('bAfter').onclick=()=>{st='after';draw()};
+$('all').onclick=()=>{open=open.size?new Set():new Set(Object.keys(BOX));draw()};
+function pick(p){if(BOX[p]){if(open.has(p)&&sel===p)open.delete(p);else open.add(p)}sel=p;draw();const e=$('flat').querySelector(`[data-p="${p}"]`);e&&e.focus({preventScroll:true})}
+const show=p=>{const b=BOX[p],x=b?b[0]+b[2]/2:CTR[p][0]+CTR[p][2]/2,r=$('strip'),w=$('flat').clientWidth;r.scrollTo({left:x/260*w-r.clientWidth/2,behavior:'smooth'})};
+$('flat').onclick=e=>{const g=e.target.closest('[data-p]');g&&pick(g.dataset.p)};
+$('flat').onkeydown=e=>{const g=e.target.closest('[data-p]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.p)}};
+$('iso').onclick=e=>{const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;sel=p;if(BOX[p])open.add(p);draw();$('cabs').scrollIntoView({behavior:'smooth'});show(p)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const r=$('strip');r.scrollTo({left:(r.scrollWidth-r.clientWidth)*b.dataset.go,behavior:'smooth'})});
+function find(){const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const h=q.length?Object.keys(ITEMS).filter(i=>q.every(w=>ITEMS[i][0].toLowerCase().includes(w.replace(/s$/,'')))):[];
+  $('hits').innerHTML=q.length?(h.map(i=>`<li><b>${esc(ITEMS[i][0])}</b><span><small>Now</small>${esc(nm(wn[i]))}</span><span><small>After</small>${esc(nm(wa[i]))}</span></li>`).join('')||'<li>Not seen in the video or photos</li>'):''}
+$('q').oninput=find;
+// steps, with shared ticks
+const done={};
+function steps(){$('steps').innerHTML=STEPS.map((s,i)=>`<li class="${done[s[2]]?'dn':''}"><label><input type="checkbox" id="${s[2]}" ${done[s[2]]?'checked':''}><i>${i+1}</i><span><b>${esc(s[0])}</b>${esc(s[1])}</span></label></li>`).join('')}
+function mark(id,on){done[id]=on;const c=$(id);if(c){c.checked=on;c.closest('li').className=on?'dn':''}}
+steps();let db=null;const LS='kitchen-steps';
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in o)mark(k,!!o[k])}catch(e){}
+$('steps').onchange=e=>{const id=e.target.id,on=e.target.checked;mark(id,on);
+  if(db)db.doc('done/'+id).set({on}).then(()=>{$('save').textContent=''},()=>{$('save').textContent='That tick was not saved. Open the page signed in, with edit access.';mark(id,!on)});
+  else try{localStorage.setItem(LS,JSON.stringify(done));$('save').textContent='Ticks stay on this device.'}catch(x){$('save').textContent='Ticks can’t be saved here.'}};
+if(window.claude&&claude.use)claude.use('db').then(d=>{if(!d)return;db=d;d.collection('done').onSnapshot(s=>{const got={};s.docs.forEach(x=>got[x.id]=!!(x.data()||{}).on);STEPS.forEach(x=>mark(x[2],!!got[x[2]]))},()=>{$('save').textContent='Saved ticks did not load.'})}).catch(()=>{});
+const li=(id)=>`<li>${esc(ITEMS[id][0].replace(' (Unclear)',''))}<span>${esc(nm(wn[id]))}</span></li>`;
+$('ask').innerHTML=AFTER.ASK[0].map(li).join('');$('out').innerHTML=AFTER.OUT[0].map(li).join('');
+const ext=k=>`<a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a>`;
+$('safe').innerHTML=SAFETY.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}<br>${ext(s[2])}</li>`).join('');
+$('meas').innerHTML=MEASURE.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+$('buy').innerHTML=BUY.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+$('own').innerHTML=OWN.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+$('src').innerHTML=Object.keys(SOURCES).map(ext).join('');
+const hot=window.claude&&claude.hot;hot&&hot.snapshot&&hot.snapshot(()=>({st,open:[...open],sel,q:$('q').value}));
+const boot=d=>{if(d&&d.st){st=d.st;open=new Set((d.open||[]).filter(i=>BOX[i]));if(PLACES[d.sel])sel=d.sel;$('q').value=d.q||'';find()}draw()};
+boot();if(hot&&hot.ready)hot.ready(d=>d&&d.st&&boot(d));else if(hot&&hot.data)boot(hot.data);
+}</script>
+</body></html>
